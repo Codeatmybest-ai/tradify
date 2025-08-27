@@ -1,0 +1,114 @@
+please, read carefully @src/PROJECT_HANDOFF.md
+
+now i want to continue with building :
+
+    import trade
+    and want to connect them to database and whole app.
+    basically i want that all data imported could be used by all functions of the app.
+
+remember that we still build this app to work on desktop so if you need you must create:
+-preload
+-handlers
+-renderer
+-backend
+-api
+and everything else you could need.
+
+remember to watch careffuly at .tlg and .csv file
+
+the .csv file:
+"ClientAccountID,""AccountAlias"",""Model"",""CurrencyPrimary"",""AssetClass"",""SubCategory"",""Symbol"",""Description"",""Conid"",""SecurityID"",""SecurityIDType"",""CUSIP"",""ISIN"",""FIGI"",""ListingExchange"",""UnderlyingConid"",""UnderlyingSymbol"",""UnderlyingSecurityID"",""UnderlyingListingExchange"",""Issuer"",""IssuerCountryCode"",""Multiplier"",""Strike"",""Expiry"",""Put/Call"",""PrincipalAdjustFactor"",""TransactionType"",""TradeID"",""OrderID"",""ExecID"",""BrokerageOrderID"",""OrderReference"",""VolatilityOrderLink"",""ClearingFirmID"",""OrigTradePrice"",""OrigTradeDate"",""OrigTradeID"",""ExtExecID"",""BlockID"",""OrderTime"",""Date/Time"",""ReportDate"",""SettleDate"",""TradeDate"",""Exchange"",""Buy/Sell"",""Quantity"",""Price"",""Amount"",""Proceeds"",""NetCash"",""NetCashWithBillable"",""Commission"",""BrokerExecutionCommission"",""BrokerClearingCommission"",""ThirdPartyExecutionCommission"",""ThirdPartyClearingCommission"",""ThirdPartyRegulatoryCommission"",""OtherCommission"",""CommissionCurrency"",""Tax"",""Code"",""OrderType"",""LevelOfDetail"",""TraderID"",""IsAPIOrder"",""AllocatedTo"",""AccruedInterest"",""RFQID"",""SerialNumber"",""DeliveryType"",""CommodityType"",""Fineness"",""Weight""";;;
+"Account,"""","""",""USD"",""STK"",""COMMON"",""ATNF"",""180 LIFE SCIENCES CORP"",""687077457"",""US68236V3024"",""ISIN"",""68236V302"",""US68236V3024"",""BBG00H1CP0B4"",""NASDAQ"","""",""ATNF"","""","""","""",""US"",""1"","""","""","""","""",""ExchTrade"",""1097090395"",""900732151"",""00013d66.68834422.01.01"",""00fc5d0d.0001b0fc.688307d6.0001"","""","""","""",""0"","""","""",""0302878291"",""0"",""20250725";"080406"",""20250725";"080407"",""20250725"",""20250728"",""20250725"",""ISLAND"",""BUY"",""50"",""5.39"",""269.5"",""-269.5"",""-269.79635725"",""-269.79635725"",""-0.29635725"",""-0.35"",""0"",""0.065"",""-0.01"",""-0.00135725"",""0"",""USD"",""0"",""O"",""LMT"",""EXECUTION"","""",""N"","""",""0"","""","""","""","""",""0.0"",""0.0""";
+
+use double double quotes (apart 1st header)
+and has a semicolon to divide date/time (""20250725";"080406"")
+
+try to manage every aspect of importing:
+-fifo
+-lifo
+-grouping
+-partial closes
+-aggregation
+-give a different ID to each trade (i mean each buy(sell complete trade)
+-manage multiple exit
+-manage if a trade in a csv/tlg file could be closed in another .csv/tlg file
+-manage partial selling
+-remember "o" and "c" (open/close) in tlg file:
+STK_TRD|902840501|AAPL|APPLE INC|NASDAQ|BUYTOOPEN|O|20250729|09:30:15|USD|150.00|1.00|5.00|750.00|-0.430807|0.87678
+-Trade aggregation (multiple executions → single row)
+-Long/Short position calculations
+-still open trades badge
+
+    add everything else that could be useful to import and parse trades
+
+but since all this are for interactiivebrokers import only,
+i think that we should create a code in a dedicated page
+maybe utils/brokers/InteractiveBrokers
+
+so it will be more easy to check, to manage, to add even more brokers, to not overcrouding @src/views/TradesView.vue
+
+then we could add:
+-Import history tracking (sessions, statistics, error handling - maybe on a dedicated page)
+-Trade detail pages (stats, notes, charts, executions - on a dedicated page)
+
+please give attention to
+Database schema for trading data (users, trades, executions, etc.)
+
+i remember you that this is an app:
+Electron + Vite setup ✅ (Working)
+Vue 3 frontend ✅ (Perfect for trading app)
+SQLite database integration ✅ (Working)
+Desktop app building ✅ (Windows .exe working)
+Cross-platform build config ✅ (Mac/Linux ready)
+Basic routing ✅ (Vue Router working)
+
+give you a more reminder:
+
+and please READ CAREFULLY ALL THE CODES
+SO YOU CAN BETTER CONNECT THEM ALL
+WITHOUT DOING ERRORS
+
+but IMPORTANT!!!!!!!
+i want to use a pinia store with globals.js
+so it will be better handler all futures page that we could add to the app
+Such as dashboard, widgets, diary etc...
+
+(could this be helpful?:
+import { createApp } from 'vue'
+import { createPinia } from 'pinia' // Add this import
+import App from './App.vue'
+import router from './router'
+import './assets/base.css' // Your new base styles
+
+
+const app = createApp(App)
+const pinia = createPinia() // Create Pinia instance
+
+// IMPORTANT: Use Pinia before router
+app.use(pinia)
+app.use(router)
+
+app.mount('#app')
+)
+
+maybe we need a preload as well
+
+i want to crate a folder for handlers (so it could be better managed)
+and if we will have more handlers file we could run them via an unique code as index.js:
+example:
+
+module.exports = function setupIPCHandlers(db) {
+  return {
+
+i want to create a broker folder where we can create code for each broker i would import
+starting from Interactive broker.
+we can even create interactive brokere folder and then divide the import file
+as importtlg, importcsv and all files we need
+this way it will be better managed
+
+maybe we could even create a frontend and backend to better manage the app.
+if so please create a folder for backend functions and a folder for frontend functions
+
+so without further redo let's start creating the import page and connect it to @TradesView.vue table
+via globals.js pinia store and all the above criteria
+

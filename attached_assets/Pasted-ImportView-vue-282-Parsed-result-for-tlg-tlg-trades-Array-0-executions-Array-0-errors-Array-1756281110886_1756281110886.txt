@@ -1,0 +1,76 @@
+ImportView.vue:282 Parsed result for tlg.tlg: {trades: Array(0), executions: Array(0), errors: Array(6), summary: {…}}
+ImportView.vue:290 Errors found in tlg.tlg: (6) ["Error processing AAPL: Cannot read properties of undefined (reading 'slice')", "Error processing TSLA: Cannot read properties of undefined (reading 'slice')", "Error processing MSFT: Cannot read properties of undefined (reading 'includes')", "Error processing TSLA  250801P00310000: Cannot read properties of undefined (reading 'slice')", "Error processing TSLA  250801P00312500: Cannot read properties of undefined (reading 'slice')", "Error processing TSLA  250815P00320000: Cannot read properties of undefined (reading 'slice')"]
+handleImport @ ImportView.vue:290
+await in handleImport
+_createElementVNode.onClick._cache.<computed>._cache.<computed> @ ImportView.vue:99
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+callWithAsyncErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2302
+invoker @ chunk-T4GKDD7I.js?v=476f18a7:11298
+ImportView.vue:172 [Vue warn]: Property "errorMessage" was accessed during render but is not defined on instance. 
+  at <ImportView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) {_pStores: {…}, openFileDialog: ƒ, handleDrop: ƒ, removeFile: ƒ, …} > > 
+  at <RouterView > 
+  at <App>
+warn$1 @ chunk-T4GKDD7I.js?v=476f18a7:2148
+get @ chunk-T4GKDD7I.js?v=476f18a7:5281
+_sfc_render @ ImportView.vue:172
+renderComponentRoot @ chunk-T4GKDD7I.js?v=476f18a7:8673
+componentUpdateFn @ chunk-T4GKDD7I.js?v=476f18a7:7557
+run @ chunk-T4GKDD7I.js?v=476f18a7:505
+runIfDirty @ chunk-T4GKDD7I.js?v=476f18a7:543
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+flushJobs @ chunk-T4GKDD7I.js?v=476f18a7:2503
+Promise.then
+queueFlush @ chunk-T4GKDD7I.js?v=476f18a7:2417
+queueJob @ chunk-T4GKDD7I.js?v=476f18a7:2412
+effect2.scheduler @ chunk-T4GKDD7I.js?v=476f18a7:7608
+trigger @ chunk-T4GKDD7I.js?v=476f18a7:533
+endBatch @ chunk-T4GKDD7I.js?v=476f18a7:591
+noTracking @ chunk-T4GKDD7I.js?v=476f18a7:1157
+push @ chunk-T4GKDD7I.js?v=476f18a7:1054
+handleImport @ ImportView.vue:289
+await in handleImport
+_createElementVNode.onClick._cache.<computed>._cache.<computed> @ ImportView.vue:99
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+callWithAsyncErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2302
+invoker @ chunk-T4GKDD7I.js?v=476f18a7:11298
+ImportView.vue:434 Failed to store import session: Error: Error invoking remote method 'import:storeSession': Error: SQLITE_ERROR: table import_sessions has no column named filename
+storeImportSession @ ImportView.vue:434
+await in storeImportSession
+handleImport @ ImportView.vue:294
+await in handleImport
+_createElementVNode.onClick._cache.<computed>._cache.<computed> @ ImportView.vue:99
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+callWithAsyncErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2302
+invoker @ chunk-T4GKDD7I.js?v=476f18a7:11298
+ImportView.vue:172 [Vue warn]: Property "errorMessage" was accessed during render but is not defined on instance. 
+  at <ImportView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) {_pStores: {…}, openFileDialog: ƒ, handleDrop: ƒ, removeFile: ƒ, …} > > 
+  at <RouterView > 
+  at <App>
+warn$1 @ chunk-T4GKDD7I.js?v=476f18a7:2148
+get @ chunk-T4GKDD7I.js?v=476f18a7:5281
+_sfc_render @ ImportView.vue:172
+renderComponentRoot @ chunk-T4GKDD7I.js?v=476f18a7:8673
+componentUpdateFn @ chunk-T4GKDD7I.js?v=476f18a7:7557
+run @ chunk-T4GKDD7I.js?v=476f18a7:505
+runIfDirty @ chunk-T4GKDD7I.js?v=476f18a7:543
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+flushJobs @ chunk-T4GKDD7I.js?v=476f18a7:2503
+Promise.then
+queueFlush @ chunk-T4GKDD7I.js?v=476f18a7:2417
+queueJob @ chunk-T4GKDD7I.js?v=476f18a7:2412
+effect2.scheduler @ chunk-T4GKDD7I.js?v=476f18a7:7608
+trigger @ chunk-T4GKDD7I.js?v=476f18a7:533
+endBatch @ chunk-T4GKDD7I.js?v=476f18a7:591
+trigger @ chunk-T4GKDD7I.js?v=476f18a7:980
+set @ chunk-T4GKDD7I.js?v=476f18a7:1267
+set @ chunk-T4GKDD7I.js?v=476f18a7:5296
+handleImport @ ImportView.vue:323
+await in handleImport
+_createElementVNode.onClick._cache.<computed>._cache.<computed> @ ImportView.vue:99
+callWithErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2295
+callWithAsyncErrorHandling @ chunk-T4GKDD7I.js?v=476f18a7:2302
+invoker @ chunk-T4GKDD7I.js?v=476f18a7:11298
+ImportView.vue:172 [Vue warn]: Property "errorMessage" was accessed during render but is not defined on instance. 
+  at <ImportView onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) {_pStores: {…}, openFileDialog: ƒ, handleDrop: ƒ, removeFile: ƒ, …}[[Handler]]: Object[[Target]]: Object[[IsRevoked]]: false > > 
+  at <RouterView > 
+  at <App>
